@@ -1,0 +1,62 @@
+# validated-layout
+
+Deterministic geometry validation for coordinate-based spatial layouts.
+
+This project is an early extraction from a private kitchen-planning workflow. The
+core idea is simple: define a room, objects, parent-child relationships,
+clearances, operation envelopes, and module runs as structured data; validate the
+geometry; render only after validation passes.
+
+It is not a construction-approval tool. It is a small geometry back end for
+auditable layout proposals and agent-generated designs.
+
+## Quick Start
+
+```bash
+python3 -m venv .venv
+. .venv/bin/activate
+pip install -e ".[dev]"
+
+validated-layout validate examples/irregular_kitchen/project.yaml
+validated-layout render examples/irregular_kitchen/project.yaml --output /tmp/irregular_kitchen.svg
+pytest
+```
+
+The failing example demonstrates the main value:
+
+```bash
+validated-layout validate examples/failing_cooktop/project.yaml
+```
+
+Expected result: validation fails because the cooktop is not contained by its
+parent countertop and supporting base.
+
+## Scope
+
+The generic core understands:
+
+- shell polygons and wall/open-boundary segments
+- wall-anchored rectangles and explicit polygons
+- parent-child containment
+- vertical interval overlap
+- object overlap
+- keep-clear boundary segments
+- operational use/opening envelopes
+- clearance checks
+- exact module-run sums
+- machine-readable and human-readable validation reports
+- deterministic SVG rendering from the same coordinates
+
+Kitchen-specific rules such as refrigerators, sinks, appliance counts, metrage,
+and supplier workbooks belong in a separate domain package or private project.
+
+## Data Shape
+
+See `examples/irregular_kitchen/project.yaml` for a synthetic example. The
+example is intentionally fictional and does not contain private room geometry,
+addresses, Drive links, or supplier data.
+
+## Tagline
+
+Validate before render.
+

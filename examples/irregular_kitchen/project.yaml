@@ -1,0 +1,87 @@
+name: Synthetic irregular kitchen demo
+assumptions:
+  purpose: Demonstrate generic geometry validation without private project data.
+shell:
+  units: cm
+  points:
+    P0: [0, 0]
+    P1: [0, -220]
+    P2: [260, -220]
+    P3: [260, -70]
+    P4: [420, -70]
+    P5: [420, 80]
+    P6: [180, 80]
+  boundary: [P0, P1, P2, P3, P4, P5, P6]
+  segments:
+    - {id: S1, start: P0, end: P1, kind: wall, length_cm: 220}
+    - {id: S2, start: P1, end: P2, kind: wall, length_cm: 260}
+    - {id: S3, start: P2, end: P3, kind: wall, length_cm: 150}
+    - {id: S4, start: P3, end: P4, kind: wall, length_cm: 160}
+    - {id: S5, start: P4, end: P5, kind: wall, length_cm: 150}
+    - {id: S6, start: P5, end: P6, kind: wall, length_cm: 240}
+    - {id: O1, start: P6, end: P0, kind: open_boundary, wall: false, keep_clear: true}
+objects:
+  - id: base_01
+    kind: drawer_base
+    anchor_segment: S2
+    offset_cm: 20
+    width_cm: 80
+    depth_cm: 60
+    height_cm: 90
+    operation:
+      mode: straight_projection
+      opening_depth_cm: 45
+      use_depth_cm: 90
+      approximation: Three-drawer stack represented as one conservative projection.
+  - id: base_02
+    kind: appliance_base
+    anchor_segment: S2
+    offset_cm: 100
+    width_cm: 60
+    depth_cm: 60
+    height_cm: 90
+  - id: counter_02
+    kind: countertop
+    parent: base_02
+    parent_relationship: supported_by
+    inset_from_left_cm: 0
+    inset_from_front_cm: 0
+    width_cm: 60
+    depth_cm: 60
+    height_cm: 4
+    elevation_bottom_cm: 90
+  - id: cooktop_02
+    kind: cooktop
+    parent: counter_02
+    parent_relationship: inset_into
+    inset_from_left_cm: 5
+    inset_from_front_cm: 4
+    width_cm: 50
+    depth_cm: 42
+    height_cm: 3
+    elevation_bottom_cm: 91
+  - id: base_03
+    kind: sink_base
+    anchor_segment: S3
+    offset_cm: 30
+    width_cm: 70
+    depth_cm: 60
+    height_cm: 90
+  - id: tall_01
+    kind: tall_storage
+    anchor_segment: S5
+    offset_cm: 10
+    width_cm: 70
+    depth_cm: 60
+    height_cm: 210
+module_runs:
+  - id: lower_s2
+    segment: S2
+    target_cm: 140
+    modules: [base_01, base_02]
+clearances:
+  - id: sink_to_tall_closed
+    between: [base_03, tall_01]
+    minimum_cm: 90
+    label: Closed clearance between sink run and tall storage.
+
