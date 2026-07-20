@@ -5,7 +5,7 @@ from typing import Any
 
 from shapely.ops import unary_union
 
-from validated_layout.geometry import (
+from geometry_validated_layout.geometry import (
     EPSILON,
     elevation_interval,
     geometry_objects,
@@ -15,7 +15,7 @@ from validated_layout.geometry import (
     shell_polygon,
     vertical_intervals_overlap,
 )
-from validated_layout.models import LayoutProject, ParentRelationship
+from geometry_validated_layout.models import LayoutProject, ParentRelationship
 
 
 @dataclass

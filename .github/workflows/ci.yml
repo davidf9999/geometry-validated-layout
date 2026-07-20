@@ -19,10 +19,9 @@ jobs:
       - name: Test
         run: pytest
       - name: Validate passing example
-        run: validated-layout validate examples/irregular_kitchen/project.yaml --json /tmp/irregular_report.json
+        run: geometry-validated-layout validate examples/irregular_kitchen/project.yaml --json /tmp/irregular_report.json
       - name: Render passing example
-        run: validated-layout render examples/irregular_kitchen/project.yaml --output /tmp/irregular_kitchen.svg
+        run: geometry-validated-layout render examples/irregular_kitchen/project.yaml --output /tmp/irregular_kitchen.svg
       - name: Refuse failing render
         run: |
-          ! validated-layout render examples/failing_cooktop/project.yaml --output /tmp/failing.svg
-
+          ! geometry-validated-layout render examples/failing_cooktop/project.yaml --output /tmp/failing.svg

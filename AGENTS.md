@@ -18,9 +18,8 @@ python3 -m venv .venv
 . .venv/bin/activate
 pip install -e ".[dev]"
 pytest
-validated-layout validate examples/irregular_kitchen/project.yaml
-validated-layout validate examples/failing_cooktop/project.yaml
+geometry-validated-layout validate examples/irregular_kitchen/project.yaml
+geometry-validated-layout validate examples/failing_cooktop/project.yaml
 ```
 
 The failing example must fail and rendering must be refused.
-

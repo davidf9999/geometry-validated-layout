@@ -3,7 +3,7 @@ requires = ["setuptools>=69"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "validated-layout"
+name = "geometry-validated-layout"
 version = "0.1.0"
 description = "Deterministic geometry validation and rendering for coordinate-based spatial layouts"
 readme = "README.md"
@@ -19,10 +19,9 @@ dependencies = [
 dev = ["pytest>=8.0"]
 
 [project.scripts]
-validated-layout = "validated_layout.cli:main"
+geometry-validated-layout = "geometry_validated_layout.cli:main"
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 testpaths = ["tests"]
 addopts = "-q"
-

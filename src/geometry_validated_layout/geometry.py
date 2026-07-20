@@ -5,7 +5,7 @@ from math import isclose
 
 from shapely.geometry import LineString, Polygon
 
-from validated_layout.models import LayoutObject, LayoutProject, OperationMode, Shell
+from geometry_validated_layout.models import LayoutObject, LayoutProject, OperationMode, Shell
 
 EPSILON = 1e-7
 

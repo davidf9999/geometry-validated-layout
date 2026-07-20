@@ -1,7 +1,7 @@
 from pathlib import Path
 
-from validated_layout.models import load_project
-from validated_layout.validation import validate_project
+from geometry_validated_layout.models import load_project
+from geometry_validated_layout.validation import validate_project
 
 
 ROOT = Path(__file__).resolve().parents[1]

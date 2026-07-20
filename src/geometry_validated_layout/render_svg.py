@@ -4,8 +4,8 @@ from pathlib import Path
 
 from shapely.geometry import Polygon
 
-from validated_layout.geometry import geometry_objects, operational_geometries, shell_polygon
-from validated_layout.models import LayoutProject
+from geometry_validated_layout.geometry import geometry_objects, operational_geometries, shell_polygon
+from geometry_validated_layout.models import LayoutProject
 
 
 def _points_attr(points: list[tuple[float, float]], minx: float, maxy: float, scale: float, margin: float) -> str:
@@ -76,4 +76,3 @@ def render_svg(project: LayoutProject, output_path: Path) -> None:
 
     lines.append("</svg>")
     output_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
-

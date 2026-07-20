@@ -1,6 +1,6 @@
 ---
-name: validated-layout-rules
-description: Build, review, or extend deterministic coordinate-based layout projects that validate geometry before rendering. Use for shell polygons, wall-anchored objects, parent-child containment, operational envelopes, module runs, clearances, reports, examples, or CLI workflows in validated-layout.
+name: geometry-validated-layout-rules
+description: Build, review, or extend deterministic coordinate-based layout projects that validate geometry before rendering. Use for shell polygons, wall-anchored objects, parent-child containment, operational envelopes, module runs, clearances, reports, examples, or CLI workflows in geometry-validated-layout.
 ---
 
 # Validated Layout Rules
@@ -89,11 +89,10 @@ python3 -m venv .venv
 . .venv/bin/activate
 pip install -e ".[dev]"
 pytest
-validated-layout validate examples/irregular_kitchen/project.yaml
-validated-layout render examples/irregular_kitchen/project.yaml --output /tmp/irregular_kitchen.svg
-validated-layout render examples/failing_cooktop/project.yaml --output /tmp/failing.svg
+geometry-validated-layout validate examples/irregular_kitchen/project.yaml
+geometry-validated-layout render examples/irregular_kitchen/project.yaml --output /tmp/irregular_kitchen.svg
+geometry-validated-layout render examples/failing_cooktop/project.yaml --output /tmp/failing.svg
 ```
 
 The final command must fail and print `Rendering refused because validation
 failed.`
-

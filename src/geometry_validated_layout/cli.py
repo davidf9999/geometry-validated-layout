@@ -4,13 +4,13 @@ import argparse
 import json
 from pathlib import Path
 
-from validated_layout.models import load_project
-from validated_layout.render_svg import render_svg
-from validated_layout.validation import human_report, validate_project
+from geometry_validated_layout.models import load_project
+from geometry_validated_layout.render_svg import render_svg
+from geometry_validated_layout.validation import human_report, validate_project
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog="validated-layout")
+    parser = argparse.ArgumentParser(prog="geometry-validated-layout")
     subparsers = parser.add_subparsers(dest="command", required=True)
 
     validate_parser = subparsers.add_parser("validate", help="validate a layout project")
@@ -42,4 +42,3 @@ def main(argv: list[str] | None = None) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-

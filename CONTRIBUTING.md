@@ -6,6 +6,5 @@ Before proposing changes:
 
 - keep project examples synthetic;
 - add or update tests for validation behavior;
-- avoid domain-specific rules in `validated_layout`;
+- avoid domain-specific rules in `geometry_validated_layout`;
 - keep rendering deterministic and derived from the same coordinates used for validation.
-

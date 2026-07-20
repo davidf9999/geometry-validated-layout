@@ -1,4 +1,4 @@
-# validated-layout
+# geometry-validated-layout
 
 Deterministic geometry validation for coordinate-based spatial layouts.
 
@@ -17,15 +17,15 @@ python3 -m venv .venv
 . .venv/bin/activate
 pip install -e ".[dev]"
 
-validated-layout validate examples/irregular_kitchen/project.yaml
-validated-layout render examples/irregular_kitchen/project.yaml --output /tmp/irregular_kitchen.svg
+geometry-validated-layout validate examples/irregular_kitchen/project.yaml
+geometry-validated-layout render examples/irregular_kitchen/project.yaml --output /tmp/irregular_kitchen.svg
 pytest
 ```
 
 The failing example demonstrates the main value:
 
 ```bash
-validated-layout validate examples/failing_cooktop/project.yaml
+geometry-validated-layout validate examples/failing_cooktop/project.yaml
 ```
 
 Expected result: validation fails because the cooktop is not contained by its
@@ -34,7 +34,7 @@ parent countertop and supporting base.
 Generate the demo SVG:
 
 ```bash
-validated-layout render examples/irregular_kitchen/project.yaml --output docs/demo/irregular_kitchen.svg
+geometry-validated-layout render examples/irregular_kitchen/project.yaml --output docs/demo/irregular_kitchen.svg
 ```
 
 Open `docs/demo/irregular_kitchen.svg` to inspect the shell, closed footprints,
@@ -58,6 +58,8 @@ The generic core understands:
 
 Kitchen-specific rules such as refrigerators, sinks, appliance counts, metrage,
 and supplier workbooks belong in a separate domain package or private project.
+See `docs/ARCHITECTURE.md` for the dependency boundary and the criteria for
+splitting out a reusable domain package.
 
 ## Why This Exists
 
@@ -69,7 +71,7 @@ plausible drawing can make it look acceptable.
 ## Agent Guidance
 
 Reusable agent workflow rules live in
-`skills/validated_layout_rules/SKILL.md`. They intentionally describe the
+`skills/geometry_validated_layout_rules/SKILL.md`. They intentionally describe the
 domain-neutral validation contract rather than kitchen-specific planning rules.
 
 ## Data Shape
