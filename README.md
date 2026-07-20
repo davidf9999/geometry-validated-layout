@@ -50,6 +50,12 @@ The generic core understands:
 Kitchen-specific rules such as refrigerators, sinks, appliance counts, metrage,
 and supplier workbooks belong in a separate domain package or private project.
 
+## Agent Guidance
+
+Reusable agent workflow rules live in
+`skills/validated_layout_rules/SKILL.md`. They intentionally describe the
+domain-neutral validation contract rather than kitchen-specific planning rules.
+
 ## Data Shape
 
 See `examples/irregular_kitchen/project.yaml` for a synthetic example. The
@@ -59,4 +65,3 @@ addresses, Drive links, or supplier data.
 ## Tagline
 
 Validate before render.
-
