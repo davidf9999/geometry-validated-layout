@@ -58,3 +58,19 @@ def test_failing_module_sum_example_fails() -> None:
     report, _ = validate_project(project)
     assert not report.hard_pass
     assert any("lower_s2: module sum 140 cm != 160 cm" in error for error in report.errors)
+
+
+def test_explicit_child_polygon_is_validated_without_recomputing_rectangle() -> None:
+    project = load_project(ROOT / "examples/irregular_kitchen/project.yaml")
+    data = project.model_dump(mode="json")
+    cooktop = next(obj for obj in data["objects"] if obj["id"] == "cooktop_02")
+    cooktop["polygon_cm"] = [
+        [105, -216],
+        [155, -216],
+        [155, -174],
+        [105, -174],
+    ]
+    adjusted = type(project).model_validate(data)
+    report, geoms = validate_project(adjusted)
+    assert report.hard_pass, report.errors
+    assert list(geoms["cooktop_02"].polygon.exterior.coords)[0] == (105.0, -216.0)

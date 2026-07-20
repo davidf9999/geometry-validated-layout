@@ -97,11 +97,11 @@ def geometry_objects(project: LayoutProject) -> dict[str, GeometryObject]:
     for obj in project.objects:
         if not obj.is_physical:
             continue
-        if obj.parent:
+        if obj.polygon_cm is not None:
+            polygon = Polygon(obj.polygon_cm)
+        elif obj.parent:
             parent = result[obj.parent].polygon
             polygon = child_rectangle(parent, obj)
-        elif obj.polygon_cm is not None:
-            polygon = Polygon(obj.polygon_cm)
         else:
             if obj.anchor_segment is None or obj.offset_cm is None or obj.depth_cm is None:
                 raise ValueError(f"{obj.id}: anchored object requires segment, offset, and depth")
@@ -193,4 +193,3 @@ def vertical_intervals_overlap(left: LayoutObject, right: LayoutObject) -> bool:
 
 def nearly_equal(left: float, right: float) -> bool:
     return isclose(left, right, abs_tol=EPSILON)
-
