@@ -53,6 +53,13 @@ def test_failing_operation_blocked_example_fails() -> None:
     assert any("drawer_base: operational envelope is blocked by island_blocker" in error for error in report.errors)
 
 
+def test_operation_under_upper_cabinet_passes_when_vertical_intervals_do_not_overlap() -> None:
+    project = load_project(ROOT / "examples/operation_under_upper/project.yaml")
+    report, _ = validate_project(project)
+    assert report.hard_pass, report.errors
+    assert report.operations["drawer_base"]["blockers"] == []
+
+
 def test_failing_module_sum_example_fails() -> None:
     project = load_project(ROOT / "examples/failing_module_sum/project.yaml")
     report, _ = validate_project(project)

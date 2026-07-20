@@ -1,0 +1,41 @@
+name: Operation under upper cabinet demo
+assumptions:
+  purpose: Demonstrate that operation-envelope blockers respect vertical intervals.
+shell:
+  units: cm
+  points:
+    P0: [0, 0]
+    P1: [0, -260]
+    P2: [360, -260]
+    P3: [360, 0]
+  boundary: [P0, P1, P2, P3]
+  segments:
+    - {id: S1, start: P0, end: P1, kind: wall, length_cm: 260}
+    - {id: S2, start: P1, end: P2, kind: wall, length_cm: 360}
+    - {id: S3, start: P2, end: P3, kind: wall, length_cm: 260}
+    - {id: S4, start: P3, end: P0, kind: wall, length_cm: 360}
+objects:
+  - id: drawer_base
+    kind: drawer_base
+    anchor_segment: S2
+    offset_cm: 80
+    width_cm: 80
+    depth_cm: 60
+    height_cm: 90
+    operation:
+      mode: straight_projection
+      opening_depth_cm: 55
+      use_depth_cm: 100
+      approximation: Straight drawer projection.
+  - id: upper_above_operation_zone
+    kind: upper_cabinet
+    polygon_cm:
+      - [90, -130]
+      - [170, -130]
+      - [170, -90]
+      - [90, -90]
+    width_cm: 80
+    depth_cm: 40
+    height_cm: 70
+    elevation_bottom_cm: 150
+

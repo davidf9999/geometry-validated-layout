@@ -159,6 +159,8 @@ def _validate_operations(project, room, geoms, operations, report: ValidationRep
         for other_id, polygon in fixed.items():
             if other_id == obj_id:
                 continue
+            if not vertical_intervals_overlap(operation.obj, geoms[other_id].obj):
+                continue
             if envelope_union.intersection(polygon).area > EPSILON:
                 blockers.append(other_id)
         inside = room.buffer(EPSILON).covers(envelope_union)
@@ -226,4 +228,3 @@ def human_report(report: ValidationReport) -> str:
     lines.append("Errors:")
     lines.extend(f"- {message}" for message in report.errors)
     return "\n".join(lines) + "\n"
-
