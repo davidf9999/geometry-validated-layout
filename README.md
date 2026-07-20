@@ -31,6 +31,15 @@ validated-layout validate examples/failing_cooktop/project.yaml
 Expected result: validation fails because the cooktop is not contained by its
 parent countertop and supporting base.
 
+Generate the demo SVG:
+
+```bash
+validated-layout render examples/irregular_kitchen/project.yaml --output docs/demo/irregular_kitchen.svg
+```
+
+Open `docs/demo/irregular_kitchen.svg` to inspect the shell, closed footprints,
+keep-clear boundary, and operation envelopes.
+
 ## Scope
 
 The generic core understands:
@@ -49,6 +58,13 @@ The generic core understands:
 
 Kitchen-specific rules such as refrigerators, sinks, appliance counts, metrage,
 and supplier workbooks belong in a separate domain package or private project.
+
+## Why This Exists
+
+This is not a visual planner, CAD package, or construction approval system. It is
+a validation-first geometry backend for layout proposals made by humans or
+coding agents. The intended workflow is to reject invalid geometry before a
+plausible drawing can make it look acceptable.
 
 ## Agent Guidance
 

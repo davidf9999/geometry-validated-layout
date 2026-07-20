@@ -1,0 +1,27 @@
+name: Failing keep-clear boundary demo
+assumptions:
+  purpose: Demonstrate failure when an object touches a protected boundary.
+shell:
+  units: cm
+  points:
+    P0: [0, 0]
+    P1: [0, -220]
+    P2: [320, -220]
+    P3: [320, 0]
+  boundary: [P0, P1, P2, P3]
+  segments:
+    - {id: S1, start: P0, end: P1, kind: wall, length_cm: 220}
+    - {id: S2, start: P1, end: P2, kind: wall, length_cm: 320}
+    - {id: S3, start: P2, end: P3, kind: wall, length_cm: 220}
+    - {id: O1, start: P3, end: P0, kind: open_boundary, wall: false, keep_clear: true, length_cm: 320}
+objects:
+  - id: island_touches_opening
+    kind: island
+    polygon_cm:
+      - [120, -40]
+      - [200, -40]
+      - [200, 0]
+      - [120, 0]
+    width_cm: 80
+    height_cm: 90
+

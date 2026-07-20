@@ -1,0 +1,32 @@
+name: Failing overlap demo
+assumptions:
+  purpose: Demonstrate failure when two closed footprints overlap.
+shell:
+  units: cm
+  points:
+    P0: [0, 0]
+    P1: [0, -220]
+    P2: [320, -220]
+    P3: [320, 0]
+  boundary: [P0, P1, P2, P3]
+  segments:
+    - {id: S1, start: P0, end: P1, kind: wall, length_cm: 220}
+    - {id: S2, start: P1, end: P2, kind: wall, length_cm: 320}
+    - {id: S3, start: P2, end: P3, kind: wall, length_cm: 220}
+    - {id: S4, start: P3, end: P0, kind: wall, length_cm: 320}
+objects:
+  - id: base_a
+    kind: base
+    anchor_segment: S2
+    offset_cm: 80
+    width_cm: 80
+    depth_cm: 60
+    height_cm: 90
+  - id: base_b
+    kind: base
+    anchor_segment: S2
+    offset_cm: 130
+    width_cm: 80
+    depth_cm: 60
+    height_cm: 90
+

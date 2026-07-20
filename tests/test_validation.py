@@ -24,3 +24,37 @@ def test_failing_cooktop_example_fails_parent_containment() -> None:
         for error in report.errors
     )
 
+
+def test_failing_outside_shell_example_fails() -> None:
+    project = load_project(ROOT / "examples/failing_outside_shell/project.yaml")
+    report, _ = validate_project(project)
+    assert not report.hard_pass
+    assert any("base_outside: footprint is not fully inside the shell" in error for error in report.errors)
+
+
+def test_failing_overlap_example_fails() -> None:
+    project = load_project(ROOT / "examples/failing_overlap/project.yaml")
+    report, _ = validate_project(project)
+    assert not report.hard_pass
+    assert any("base_a: overlaps base_b" in error for error in report.errors)
+
+
+def test_failing_keep_clear_example_fails() -> None:
+    project = load_project(ROOT / "examples/failing_keep_clear/project.yaml")
+    report, _ = validate_project(project)
+    assert not report.hard_pass
+    assert any("island_touches_opening: footprint touches keep-clear segment O1" in error for error in report.errors)
+
+
+def test_failing_operation_blocked_example_fails() -> None:
+    project = load_project(ROOT / "examples/failing_operation_blocked/project.yaml")
+    report, _ = validate_project(project)
+    assert not report.hard_pass
+    assert any("drawer_base: operational envelope is blocked by island_blocker" in error for error in report.errors)
+
+
+def test_failing_module_sum_example_fails() -> None:
+    project = load_project(ROOT / "examples/failing_module_sum/project.yaml")
+    report, _ = validate_project(project)
+    assert not report.hard_pass
+    assert any("lower_s2: module sum 140 cm != 160 cm" in error for error in report.errors)
