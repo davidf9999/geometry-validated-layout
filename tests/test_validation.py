@@ -15,6 +15,19 @@ def test_irregular_kitchen_example_passes() -> None:
     assert report.module_sums["lower_s2"]["actual_cm"] == 140
 
 
+def test_complete_kitchen_example_exercises_full_generic_contract() -> None:
+    project = load_project(ROOT / "examples/complete_kitchen/project.yaml")
+    report, geoms = validate_project(project)
+
+    assert report.hard_pass, report.errors
+    assert len(geoms) == 13
+    assert set(report.operations) == {"lower_drawers", "sink_base", "left_tall", "right_tall"}
+    assert set(report.module_sums) == {"lower_s2", "tall_s1", "tall_s3"}
+    assert set(report.clearances) == {"lower_run_to_island", "island_to_right_tall"}
+    assert report.clearances["lower_run_to_island"]["actual_cm"] == 150
+    assert report.clearances["island_to_right_tall"]["passes"] is True
+
+
 def test_failing_cooktop_example_fails_parent_containment() -> None:
     project = load_project(ROOT / "examples/failing_cooktop/project.yaml")
     report, _ = validate_project(project)

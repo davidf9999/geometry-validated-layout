@@ -40,6 +40,10 @@ geometry-validated-layout render examples/irregular_kitchen/project.yaml --outpu
 Open `docs/demo/irregular_kitchen.svg` to inspect the shell, closed footprints,
 keep-clear boundary, and operation envelopes.
 
+For a more complete downstream example, see
+`examples/complete_kitchen/README.md`. It includes a substantial synthetic
+project, checked-in machine validation report, and deterministic SVG drawing.
+
 ## Scope
 
 The generic core understands:

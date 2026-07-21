@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1296.00 896.00" width="1296" height="896">
+<style>
+.shell{fill:#f7f7f2;stroke:#172126;stroke-width:2}
+.obj{fill:#b7d7c5;stroke:#315b4b;stroke-width:1.5}
+.child{fill:#d7b76a;stroke:#7c5d14;stroke-width:1.2}
+.use{fill:#68b6cf;fill-opacity:.16;stroke:#0d536f;stroke-width:1;stroke-dasharray:5 4}
+.open{fill:#d56b5f;fill-opacity:.16;stroke:#8b1e16;stroke-width:1;stroke-dasharray:2 3}
+.keep{stroke:#8b1e16;stroke-width:3;stroke-dasharray:8 5}
+.txt{font:12px Arial,sans-serif;fill:#172126}
+</style>
+<polygon class="shell" points="28.00,28.00 28.00,868.00 1268.00,868.00 1268.00,28.00 828.00,28.00 468.00,28.00"/>
+<line class="keep" x1="828.00" y1="28.00" x2="468.00" y2="28.00"/>
+<polygon class="use" points="68.00,748.00 248.00,748.00 248.00,528.00 68.00,528.00"/>
+<polygon class="open" points="68.00,748.00 248.00,748.00 248.00,638.00 68.00,638.00"/>
+<polygon class="use" points="368.00,748.00 528.00,748.00 528.00,548.00 368.00,548.00"/>
+<polygon class="use" points="148.00,88.00 148.00,248.00 388.00,248.00 388.00,88.00"/>
+<polygon class="open" points="148.00,88.00 148.00,248.00 268.00,248.00 268.00,88.00"/>
+<polygon class="use" points="1148.00,788.00 1148.00,588.00 908.00,588.00 908.00,788.00"/>
+<polygon class="open" points="1148.00,788.00 1148.00,588.00 1028.00,588.00 1028.00,788.00"/>
+<polygon class="obj" points="68.00,868.00 248.00,868.00 248.00,748.00 68.00,748.00"/>
+<text class="txt" x="158.00" y="808.00" text-anchor="middle">lower_drawers</text>
+<polygon class="obj" points="248.00,868.00 368.00,868.00 368.00,748.00 248.00,748.00"/>
+<text class="txt" x="308.00" y="808.00" text-anchor="middle">appliance_base</text>
+<polygon class="child" points="248.00,868.00 368.00,868.00 368.00,748.00 248.00,748.00"/>
+<text class="txt" x="308.00" y="808.00" text-anchor="middle">appliance_counter</text>
+<polygon class="child" points="258.00,856.00 358.00,856.00 358.00,768.00 258.00,768.00"/>
+<text class="txt" x="308.00" y="812.00" text-anchor="middle">inset_surface</text>
+<polygon class="obj" points="368.00,868.00 528.00,868.00 528.00,748.00 368.00,748.00"/>
+<text class="txt" x="448.00" y="808.00" text-anchor="middle">sink_base</text>
+<polygon class="obj" points="528.00,868.00 728.00,868.00 728.00,748.00 528.00,748.00"/>
+<text class="txt" x="628.00" y="808.00" text-anchor="middle">lower_storage</text>
+<polygon class="obj" points="68.00,868.00 248.00,868.00 248.00,798.00 68.00,798.00"/>
+<text class="txt" x="158.00" y="833.00" text-anchor="middle">upper_drawers</text>
+<polygon class="obj" points="368.00,868.00 528.00,868.00 528.00,798.00 368.00,798.00"/>
+<text class="txt" x="448.00" y="833.00" text-anchor="middle">upper_sink</text>
+<polygon class="obj" points="28.00,88.00 28.00,248.00 148.00,248.00 148.00,88.00"/>
+<text class="txt" x="88.00" y="168.00" text-anchor="middle">left_tall</text>
+<polygon class="obj" points="1268.00,788.00 1268.00,588.00 1148.00,588.00 1148.00,788.00"/>
+<text class="txt" x="1208.00" y="688.00" text-anchor="middle">right_tall</text>
+<polygon class="obj" points="528.00,448.00 848.00,448.00 848.00,308.00 528.00,308.00"/>
+<text class="txt" x="688.00" y="378.00" text-anchor="middle">island_base</text>
+<polygon class="child" points="528.00,448.00 848.00,448.00 848.00,308.00 528.00,308.00"/>
+<text class="txt" x="688.00" y="378.00" text-anchor="middle">island_surface</text>
+<polygon class="child" points="588.00,428.00 788.00,428.00 788.00,328.00 588.00,328.00"/>
+<text class="txt" x="688.00" y="378.00" text-anchor="middle">island_insert</text>
+</svg>

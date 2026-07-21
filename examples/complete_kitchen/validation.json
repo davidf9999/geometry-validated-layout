@@ -1,0 +1,126 @@
+{
+  "project_name": "Complete synthetic kitchen",
+  "hard_pass": true,
+  "geometry_pass": true,
+  "passed": [
+    "lower_drawers: footprint is inside the shell",
+    "lower_drawers: keep-clear segment O1 remains clear",
+    "appliance_base: footprint is inside the shell",
+    "appliance_base: keep-clear segment O1 remains clear",
+    "appliance_counter: footprint is inside the shell",
+    "appliance_counter: keep-clear segment O1 remains clear",
+    "inset_surface: footprint is inside the shell",
+    "inset_surface: keep-clear segment O1 remains clear",
+    "sink_base: footprint is inside the shell",
+    "sink_base: keep-clear segment O1 remains clear",
+    "lower_storage: footprint is inside the shell",
+    "lower_storage: keep-clear segment O1 remains clear",
+    "upper_drawers: footprint is inside the shell",
+    "upper_drawers: keep-clear segment O1 remains clear",
+    "upper_sink: footprint is inside the shell",
+    "upper_sink: keep-clear segment O1 remains clear",
+    "left_tall: footprint is inside the shell",
+    "left_tall: keep-clear segment O1 remains clear",
+    "right_tall: footprint is inside the shell",
+    "right_tall: keep-clear segment O1 remains clear",
+    "island_base: footprint is inside the shell",
+    "island_base: keep-clear segment O1 remains clear",
+    "island_surface: footprint is inside the shell",
+    "island_surface: keep-clear segment O1 remains clear",
+    "island_insert: footprint is inside the shell",
+    "island_insert: keep-clear segment O1 remains clear",
+    "appliance_counter: supported_by relationship with appliance_base is valid",
+    "inset_surface: inset_into relationship with appliance_counter is valid",
+    "island_surface: supported_by relationship with island_base is valid",
+    "island_insert: contained_by relationship with island_base is valid",
+    "No object overlaps except declared parent-child containment",
+    "lower_drawers: operational envelope is inside the shell and unobstructed",
+    "sink_base: operational envelope is inside the shell and unobstructed",
+    "left_tall: operational envelope is inside the shell and unobstructed",
+    "right_tall: operational envelope is inside the shell and unobstructed",
+    "lower_run_to_island: 150 cm clearance >= 120 cm",
+    "island_to_right_tall: 165.529 cm clearance >= 120 cm",
+    "lower_s2: module widths sum exactly to 330 cm",
+    "tall_s1: module widths sum exactly to 80 cm",
+    "tall_s3: module widths sum exactly to 100 cm",
+    "All hard validation checks passed; rendering is permitted"
+  ],
+  "warnings": [],
+  "errors": [],
+  "module_sums": {
+    "lower_s2": {
+      "segment": "S2",
+      "target_cm": 330.0,
+      "actual_cm": 330.0,
+      "modules": [
+        "lower_drawers",
+        "appliance_base",
+        "sink_base",
+        "lower_storage"
+      ],
+      "passes": true
+    },
+    "tall_s1": {
+      "segment": "S1",
+      "target_cm": 80.0,
+      "actual_cm": 80.0,
+      "modules": [
+        "left_tall"
+      ],
+      "passes": true
+    },
+    "tall_s3": {
+      "segment": "S3",
+      "target_cm": 100.0,
+      "actual_cm": 100.0,
+      "modules": [
+        "right_tall"
+      ],
+      "passes": true
+    }
+  },
+  "clearances": {
+    "lower_run_to_island": {
+      "between": [
+        "sink_base",
+        "island_base"
+      ],
+      "minimum_cm": 120.0,
+      "actual_cm": 150.0,
+      "label": "Closed clearance between lower run and island.",
+      "passes": true
+    },
+    "island_to_right_tall": {
+      "between": [
+        "island_base",
+        "right_tall"
+      ],
+      "minimum_cm": 120.0,
+      "actual_cm": 165.529454,
+      "label": "Closed clearance between island and right tall storage.",
+      "passes": true
+    }
+  },
+  "operations": {
+    "lower_drawers": {
+      "inside_shell": true,
+      "blockers": [],
+      "passes": true
+    },
+    "sink_base": {
+      "inside_shell": true,
+      "blockers": [],
+      "passes": true
+    },
+    "left_tall": {
+      "inside_shell": true,
+      "blockers": [],
+      "passes": true
+    },
+    "right_tall": {
+      "inside_shell": true,
+      "blockers": [],
+      "passes": true
+    }
+  }
+}

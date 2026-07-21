@@ -1,0 +1,192 @@
+name: Complete synthetic kitchen
+assumptions:
+  purpose: Demonstrate a substantial downstream project without private data.
+  site: Fictional; dimensions and object labels are examples only.
+  policy_boundary: Appliance semantics are not validated by the generic core.
+shell:
+  units: cm
+  points:
+    P0: [0, 0]
+    P1: [0, -420]
+    P2: [620, -420]
+    P3: [620, 0]
+    P4: [400, 0]
+    P5: [220, 0]
+  boundary: [P0, P1, P2, P3, P4, P5]
+  segments:
+    - {id: S1, start: P0, end: P1, kind: wall, length_cm: 420}
+    - {id: S2, start: P1, end: P2, kind: wall, length_cm: 620}
+    - {id: S3, start: P2, end: P3, kind: wall, length_cm: 420}
+    - {id: S4, start: P3, end: P4, kind: wall, length_cm: 220}
+    - {id: O1, start: P4, end: P5, kind: open_boundary, wall: false, keep_clear: true, length_cm: 180}
+    - {id: S5, start: P5, end: P0, kind: wall, length_cm: 220}
+objects:
+  - id: lower_drawers
+    label: 90 cm drawer base
+    kind: drawer_base
+    anchor_segment: S2
+    offset_cm: 20
+    width_cm: 90
+    depth_cm: 60
+    height_cm: 90
+    operation:
+      mode: straight_projection
+      opening_depth_cm: 55
+      use_depth_cm: 110
+      approximation: Full drawer travel plus one-person use zone.
+  - id: appliance_base
+    label: 60 cm appliance base
+    kind: appliance_base
+    anchor_segment: S2
+    offset_cm: 110
+    width_cm: 60
+    depth_cm: 60
+    height_cm: 90
+  - id: appliance_counter
+    label: Appliance countertop
+    kind: countertop
+    parent: appliance_base
+    parent_relationship: supported_by
+    inset_from_left_cm: 0
+    inset_from_front_cm: 0
+    width_cm: 60
+    depth_cm: 60
+    height_cm: 4
+    elevation_bottom_cm: 90
+  - id: inset_surface
+    label: Inset work surface
+    kind: inset_fixture
+    parent: appliance_counter
+    parent_relationship: inset_into
+    inset_from_left_cm: 5
+    inset_from_front_cm: 6
+    width_cm: 50
+    depth_cm: 44
+    height_cm: 2
+    elevation_bottom_cm: 91
+  - id: sink_base
+    label: 80 cm sink base
+    kind: sink_base
+    anchor_segment: S2
+    offset_cm: 170
+    width_cm: 80
+    depth_cm: 60
+    height_cm: 90
+    operation:
+      mode: approach_only
+      opening_depth_cm: 0
+      use_depth_cm: 100
+      approximation: Standing approach area without mechanical travel.
+  - id: lower_storage
+    label: 100 cm lower storage
+    kind: storage_base
+    anchor_segment: S2
+    offset_cm: 250
+    width_cm: 100
+    depth_cm: 60
+    height_cm: 90
+  - id: upper_drawers
+    label: Upper above drawers
+    kind: upper_storage
+    anchor_segment: S2
+    offset_cm: 20
+    width_cm: 90
+    depth_cm: 35
+    height_cm: 70
+    elevation_bottom_cm: 150
+  - id: upper_sink
+    label: Upper above sink
+    kind: upper_storage
+    anchor_segment: S2
+    offset_cm: 170
+    width_cm: 80
+    depth_cm: 35
+    height_cm: 70
+    elevation_bottom_cm: 150
+  - id: left_tall
+    label: Left tall storage
+    kind: tall_storage
+    anchor_segment: S1
+    offset_cm: 30
+    width_cm: 80
+    depth_cm: 60
+    height_cm: 220
+    operation:
+      mode: straight_projection
+      opening_depth_cm: 60
+      use_depth_cm: 120
+      approximation: Conservative full-front projection.
+  - id: right_tall
+    label: Right tall storage
+    kind: tall_storage
+    anchor_segment: S3
+    offset_cm: 40
+    width_cm: 100
+    depth_cm: 60
+    height_cm: 220
+    operation:
+      mode: straight_projection
+      opening_depth_cm: 60
+      use_depth_cm: 120
+      approximation: Conservative full-front projection.
+  - id: island_base
+    label: Freestanding preparation island
+    kind: island
+    polygon_cm:
+      - [250, -210]
+      - [410, -210]
+      - [410, -140]
+      - [250, -140]
+    width_cm: 160
+    depth_cm: 70
+    height_cm: 90
+  - id: island_surface
+    label: Island worktop
+    kind: worktop
+    polygon_cm:
+      - [250, -210]
+      - [410, -210]
+      - [410, -140]
+      - [250, -140]
+    parent: island_base
+    parent_relationship: supported_by
+    width_cm: 160
+    depth_cm: 70
+    height_cm: 4
+    elevation_bottom_cm: 90
+  - id: island_insert
+    label: Contained island insert
+    kind: internal_storage
+    polygon_cm:
+      - [280, -200]
+      - [380, -200]
+      - [380, -150]
+      - [280, -150]
+    parent: island_base
+    parent_relationship: contained_by
+    width_cm: 100
+    depth_cm: 50
+    height_cm: 60
+    elevation_bottom_cm: 15
+module_runs:
+  - id: lower_s2
+    segment: S2
+    target_cm: 330
+    modules: [lower_drawers, appliance_base, sink_base, lower_storage]
+  - id: tall_s1
+    segment: S1
+    target_cm: 80
+    modules: [left_tall]
+  - id: tall_s3
+    segment: S3
+    target_cm: 100
+    modules: [right_tall]
+clearances:
+  - id: lower_run_to_island
+    between: [sink_base, island_base]
+    minimum_cm: 120
+    label: Closed clearance between lower run and island.
+  - id: island_to_right_tall
+    between: [island_base, right_tall]
+    minimum_cm: 120
+    label: Closed clearance between island and right tall storage.
