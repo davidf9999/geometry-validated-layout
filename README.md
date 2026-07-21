@@ -10,9 +10,31 @@ geometry; render only after validation passes.
 It is not a construction-approval tool. It is a small geometry back end for
 auditable layout proposals and agent-generated designs.
 
+> **Developer preview:** version 0.1.0 is pre-1.0. The data model and Python API
+> may change incompatibly while downstream use cases establish the right public
+> abstractions.
+
+![Validated synthetic irregular kitchen](docs/demo/irregular_kitchen.svg)
+
+## Why This Exists
+
+This is not a visual planner, CAD package, or construction approval system. It
+is a validation-first geometry backend for layout proposals made by humans or
+coding agents. The intended workflow is to reject invalid geometry before a
+plausible drawing can make it look acceptable.
+
+A private downstream project provided an early practical test: an operation
+envelope intersected an upper cabinet in plan, but the two occupied different
+vertical intervals. The initial generic validator incorrectly reported a
+blockage. The downstream adapter exposed the defect, and the core now makes
+operation-blocker checks height-aware. This feedback loop is why the package is
+kept separate from domain policy while still being exercised by a real project.
+
 ## Quick Start
 
 ```bash
+git clone https://github.com/davidf9999/geometry-validated-layout.git
+cd geometry-validated-layout
 python3 -m venv .venv
 . .venv/bin/activate
 pip install -e ".[dev]"
@@ -65,12 +87,11 @@ and supplier workbooks belong in a separate domain package or private project.
 See `docs/ARCHITECTURE.md` for the dependency boundary and the criteria for
 splitting out a reusable domain package.
 
-## Why This Exists
+## Compatibility
 
-This is not a visual planner, CAD package, or construction approval system. It is
-a validation-first geometry backend for layout proposals made by humans or
-coding agents. The intended workflow is to reject invalid geometry before a
-plausible drawing can make it look acceptable.
+Python 3.10 through 3.14 are exercised in CI. The CLI is the recommended initial
+integration surface. Direct Python imports are available but do not have stable
+pre-1.0 compatibility guarantees yet.
 
 ## Agent Guidance
 

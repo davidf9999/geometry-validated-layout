@@ -8,10 +8,11 @@ leave material plans only in chat history.
 
 ## Current state
 
-- Repository visibility: private; public release is intentionally deferred.
+- Repository visibility: private; release preparation is active on
+  `release/public-preview` while `main` remains stable.
 - Package and CLI: `geometry-validated-layout` version `0.1.0`.
 - Python import: `geometry_validated_layout`.
-- Test baseline: 10 tests passing on Python 3.12.
+- Test baseline: 10 tests, with CI coverage for Python 3.10 through 3.14.
 - CI: tests, passing examples, deterministic rendering, and failing-render
   refusal run on every push and pull request.
 - Complete example: `examples/complete_kitchen/` contains synthetic YAML,
@@ -46,16 +47,17 @@ leave material plans only in chat history.
 
 1. Add schema export and field-level data-model documentation.
 2. Add a project scaffolding command and generated-artifact consistency test.
-3. Decide and document public API/versioning guarantees.
-4. Test supported Python versions in CI and add formatting/type checks.
+3. Decide and document post-1.0 public API/versioning guarantees.
+4. Add formatting/type checks when the package grows enough to justify them.
 5. Generalize additional operation geometry only when a second downstream use
    case proves the abstraction.
 
 ## Deferred publication work
 
-- Fresh-user usability test from a clean clone.
-- Privacy and Git-history audit immediately before changing visibility.
-- Public screenshots/demo hosting, tagged release, and optional PyPI package.
+- Final user approval of author-email exposure and copyright-holder text.
+- Change visibility only after the clean-clone and privacy checks in
+  `docs/RELEASE_READINESS.md` pass.
+- Tagged GitHub prerelease and optional later PyPI package.
 - Contributor-facing issue templates and broader compatibility testing.
 - Plugin packaging for distributing the generic and kitchen workflow skills.
 
