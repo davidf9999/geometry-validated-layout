@@ -1,0 +1,4 @@
+interface:
+  display_name: "Geometry-Validated Layout"
+  short_description: "Validate spatial layouts before rendering"
+  default_prompt: "Use $geometry-validated-layout to validate and render this structured layout project."

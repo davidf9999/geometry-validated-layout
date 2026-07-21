@@ -46,3 +46,5 @@ repository is checked out in a neighboring directory.
 Until the package is published, a private downstream project may pin a Git
 commit. Once public releases exist, use a normal compatible version constraint
 and update it deliberately.
+
+See `STATUS.md` for the current limitations and prioritized continuation work.

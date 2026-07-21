@@ -75,8 +75,10 @@ plausible drawing can make it look acceptable.
 ## Agent Guidance
 
 Reusable agent workflow rules live in
-`skills/geometry_validated_layout_rules/SKILL.md`. They intentionally describe the
-domain-neutral validation contract rather than kitchen-specific planning rules.
+`.agents/skills/geometry-validated-layout/SKILL.md`. They intentionally describe
+the domain-neutral validation contract rather than kitchen-specific planning
+rules. Current capabilities, limitations, and deferred work are recorded in
+`STATUS.md` so development can continue without external chat context.
 
 ## Data Shape
 
