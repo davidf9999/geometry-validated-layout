@@ -28,13 +28,19 @@ privacy review.
 - [ ] Decide whether the existing Git author name and email may be public. If
   not, replace or rewrite history before publication.
 - [ ] Name the intended MIT copyright holder in `LICENSE`.
-- [ ] Complete the clean-clone procedure below from the pushed release branch.
-- [ ] Confirm GitHub CI passes on the exact candidate commit.
+- [x] Complete the clean-clone procedure below from the pushed release branch.
+- [x] Confirm GitHub CI passes on the candidate, including Python 3.10 through
+  3.14 and package installation outside the checkout.
 - [ ] Review the rendered synthetic example and public-facing README.
-- [ ] Enable GitHub private vulnerability reporting after the repository is
-  public, then verify the reporting language in `SECURITY.md`.
 - [ ] Merge the reviewed release branch into `main`.
 - [ ] Change repository visibility only after all preceding items pass.
+
+## Immediately after visibility changes
+
+- [ ] Enable GitHub private vulnerability reporting and verify the reporting
+  language in `SECURITY.md`.
+- [ ] Create a `v0.1.0` GitHub prerelease with the developer-preview boundary
+  and known limitations from `STATUS.md`.
 
 ## Clean-clone procedure
 
