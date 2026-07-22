@@ -5,5 +5,5 @@ include README.md
 include SECURITY.md
 include STATUS.md
 recursive-include .agents *.md *.yaml
-recursive-include docs *.md *.svg
+recursive-include docs *.html *.md *.png *.svg
 recursive-include examples *.json *.md *.svg *.yaml
