@@ -44,7 +44,7 @@ privacy review.
   language in `SECURITY.md`.
 - [x] Protect `main` against force pushes and require the CI checks supported by
   the repository plan.
-- [ ] Create a `v0.1.0` GitHub prerelease with the developer-preview boundary
+- [x] Create a `v0.1.0` GitHub prerelease with the developer-preview boundary
   and known limitations from `STATUS.md`.
 
 ## Clean-clone procedure
