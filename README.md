@@ -14,7 +14,7 @@ auditable layout proposals and agent-generated designs.
 > may change incompatibly while downstream use cases establish the right public
 > abstractions.
 
-![A validated kitchen plan beside a refused invalid render](docs/social-preview.png)
+![A validated kitchen plan beside a refused invalid render](https://raw.githubusercontent.com/davidf9999/geometry-validated-layout/main/docs/social-preview.png)
 
 ## Why This Exists
 
@@ -46,7 +46,13 @@ This refusal is part of the public contract: rendering and validation use the
 same structured coordinates, so a plausible image cannot hide rejected
 geometry.
 
-## Quick Start
+## Install
+
+```bash
+pip install geometry-validated-layout
+```
+
+## Run the Included Examples
 
 ```bash
 git clone https://github.com/davidf9999/geometry-validated-layout.git
@@ -96,8 +102,9 @@ existing app/domain model -> adapter -> LayoutProject -> validate_project()
                                                      -> render only after pass
 ```
 
-See the [integration guide](docs/INTEGRATION.md) for pinned installation, CLI
-exit/report behavior, Python, adapter, HTTP-service, and coding-agent examples.
+See the [integration guide](https://github.com/davidf9999/geometry-validated-layout/blob/main/docs/INTEGRATION.md)
+for pinned installation, CLI exit/report behavior, Python, adapter,
+HTTP-service, and coding-agent examples.
 
 ## Scope
 
