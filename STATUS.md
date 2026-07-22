@@ -14,7 +14,7 @@ leave material plans only in chat history.
   Visibility remains unchanged pending explicit publication authorization.
 - Package and CLI: `geometry-validated-layout` version `0.1.0`.
 - Python import: `geometry_validated_layout`.
-- Test baseline: 10 tests, with CI coverage for Python 3.10 through 3.14.
+- Test baseline: 12 tests, with CI coverage for Python 3.10 through 3.14.
 - CI: tests, passing examples, deterministic rendering, and failing-render
   refusal run on every push and pull request.
 - Complete example: `examples/complete_kitchen/` contains synthetic YAML,

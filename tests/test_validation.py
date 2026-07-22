@@ -1,5 +1,7 @@
 from pathlib import Path
 
+import pytest
+
 from geometry_validated_layout.models import load_project
 from geometry_validated_layout.validation import validate_project
 
@@ -94,3 +96,31 @@ def test_explicit_child_polygon_is_validated_without_recomputing_rectangle() -> 
     report, geoms = validate_project(adjusted)
     assert report.hard_pass, report.errors
     assert list(geoms["cooktop_02"].polygon.exterior.coords)[0] == (105.0, -216.0)
+
+
+def test_self_parent_relationship_is_rejected() -> None:
+    project = load_project(ROOT / "examples/irregular_kitchen/project.yaml")
+    data = project.model_dump(mode="json")
+    base = next(obj for obj in data["objects"] if obj["id"] == "base_01")
+    base["parent"] = "base_01"
+    base["parent_relationship"] = "contained_by"
+
+    with pytest.raises(ValueError, match=r"parent relationships contain a cycle: base_01 -> base_01"):
+        type(project).model_validate(data)
+
+
+def test_multi_object_parent_cycle_is_rejected() -> None:
+    project = load_project(ROOT / "examples/irregular_kitchen/project.yaml")
+    data = project.model_dump(mode="json")
+    base_01 = next(obj for obj in data["objects"] if obj["id"] == "base_01")
+    base_02 = next(obj for obj in data["objects"] if obj["id"] == "base_02")
+    base_01["parent"] = "base_02"
+    base_01["parent_relationship"] = "contained_by"
+    base_02["parent"] = "base_01"
+    base_02["parent_relationship"] = "contained_by"
+
+    with pytest.raises(
+        ValueError,
+        match=r"parent relationships contain a cycle: base_01 -> base_02 -> base_01",
+    ):
+        type(project).model_validate(data)

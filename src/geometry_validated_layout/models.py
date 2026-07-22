@@ -184,6 +184,22 @@ class LayoutProject(BaseModel):
         for obj in self.objects:
             if obj.parent is not None and obj.parent not in object_set:
                 raise ValueError(f"{obj.id}: parent object does not exist")
+
+        parents = {obj.id: obj.parent for obj in self.objects if obj.parent is not None}
+        for obj_id in object_ids:
+            path: list[str] = []
+            positions: dict[str, int] = {}
+            current = obj_id
+            while current in parents:
+                if current in positions:
+                    cycle = path[positions[current]:] + [current]
+                    raise ValueError(
+                        "parent relationships contain a cycle: " + " -> ".join(cycle)
+                    )
+                positions[current] = len(path)
+                path.append(current)
+                current = parents[current]
+
         for run in self.module_runs:
             missing = [module_id for module_id in run.modules if module_id not in object_set]
             if missing:
@@ -203,4 +219,3 @@ class LayoutProject(BaseModel):
 
 def load_project(path: Path) -> LayoutProject:
     return LayoutProject.model_validate(yaml.safe_load(path.read_text(encoding="utf-8")))
-
