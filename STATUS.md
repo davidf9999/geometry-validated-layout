@@ -1,6 +1,6 @@
 # Development status
 
-Last reviewed: 2026-07-21.
+Last reviewed: 2026-07-22.
 
 This file is the canonical continuation point for unfinished and planned work.
 Update it whenever scope, architecture, or release readiness changes. Do not
@@ -8,9 +8,10 @@ leave material plans only in chat history.
 
 ## Current state
 
-- Repository visibility: private; the public developer-preview candidate has
-  been reviewed and approved for merge into `main`. Visibility remains
-  unchanged pending the final publication step.
+- Repository visibility: private; the reviewed public developer-preview
+  candidate was merged into `main` through PR #1. The final privacy,
+  clean-clone, package, and documentation audit passed on 2026-07-22.
+  Visibility remains unchanged pending explicit publication authorization.
 - Package and CLI: `geometry-validated-layout` version `0.1.0`.
 - Python import: `geometry_validated_layout`.
 - Test baseline: 10 tests, with CI coverage for Python 3.10 through 3.14.
@@ -57,10 +58,12 @@ leave material plans only in chat history.
 
 ## Deferred publication work
 
-- Final user approval of author-email exposure and copyright-holder text.
-- Change visibility only after the clean-clone and privacy checks in
-  `docs/RELEASE_READINESS.md` pass.
-- Tagged GitHub prerelease and optional later PyPI package.
+- Change visibility only after explicit repository-owner authorization.
+- After the visibility change, enable the public-repository security settings
+  and create the tagged GitHub prerelease described in
+  `docs/RELEASE_READINESS.md`.
+- Optional later PyPI publication; the package name was unclaimed when checked
+  on 2026-07-22.
 - Contributor-facing issue templates and broader compatibility testing.
 - Plugin packaging for distributing the generic and kitchen workflow skills.
 
