@@ -31,8 +31,9 @@ privacy review.
 - [x] Complete the clean-clone procedure below from the pushed release branch.
 - [x] Confirm GitHub CI passes on the candidate, including Python 3.10 through
   3.14 and package installation outside the checkout.
-- [ ] Review the rendered synthetic example and public-facing README.
-- [ ] Merge the reviewed release branch into `main`.
+- [x] Repository owner reviewed the public-facing material and authorized the
+  release branch merge.
+- [x] Merge authorization recorded for `release/public-preview` into `main`.
 - [ ] Change repository visibility only after all preceding items pass.
 
 ## Immediately after visibility changes

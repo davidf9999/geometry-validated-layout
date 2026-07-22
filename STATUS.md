@@ -8,8 +8,9 @@ leave material plans only in chat history.
 
 ## Current state
 
-- Repository visibility: private; release preparation is active on
-  `release/public-preview` while `main` remains stable.
+- Repository visibility: private; the public developer-preview candidate has
+  been reviewed and approved for merge into `main`. Visibility remains
+  unchanged pending the final publication step.
 - Package and CLI: `geometry-validated-layout` version `0.1.0`.
 - Python import: `geometry_validated_layout`.
 - Test baseline: 10 tests, with CI coverage for Python 3.10 through 3.14.
