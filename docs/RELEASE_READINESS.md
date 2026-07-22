@@ -36,13 +36,13 @@ privacy review.
 - [x] Merge `release/public-preview` into `main` through reviewed PR #1.
 - [x] Re-run the privacy, clean-clone, package, and documentation-link audit
   against the merged `main` branch.
-- [ ] Change repository visibility only after all preceding items pass.
+- [x] Change repository visibility only after all preceding items pass.
 
 ## Immediately after visibility changes
 
-- [ ] Enable GitHub private vulnerability reporting and verify the reporting
+- [x] Enable GitHub private vulnerability reporting and verify the reporting
   language in `SECURITY.md`.
-- [ ] Protect `main` against force pushes and require the CI checks supported by
+- [x] Protect `main` against force pushes and require the CI checks supported by
   the repository plan.
 - [ ] Create a `v0.1.0` GitHub prerelease with the developer-preview boundary
   and known limitations from `STATUS.md`.
