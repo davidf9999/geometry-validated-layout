@@ -66,6 +66,22 @@ For a more complete downstream example, see
 `examples/complete_kitchen/README.md`. It includes a substantial synthetic
 project, checked-in machine validation report, and deterministic SVG drawing.
 
+## Integrating With an Application
+
+Use the CLI when integrating from another language or when a stable process
+boundary is preferable. Python applications can construct `LayoutProject`
+directly. Existing CAD, configurator, or domain applications should normally
+keep their own data model and add a small adapter into the generic schema.
+
+```text
+existing app/domain model -> adapter -> LayoutProject -> validate_project()
+                                                     -> report
+                                                     -> render only after pass
+```
+
+See the [integration guide](docs/INTEGRATION.md) for pinned installation, CLI
+exit/report behavior, Python, adapter, HTTP-service, and coding-agent examples.
+
 ## Scope
 
 The generic core understands:

@@ -1,6 +1,6 @@
 # Public release readiness
 
-Last reviewed: 2026-07-21.
+Last reviewed: 2026-07-22.
 
 This is the canonical go/no-go record for the first public developer preview.
 The target is a small, honestly scoped source release, not a claim of stable API
@@ -25,9 +25,9 @@ privacy review.
 
 ## Required before visibility changes
 
-- [ ] Decide whether the existing Git author name and email may be public. If
-  not, replace or rewrite history before publication.
-- [ ] Name the intended MIT copyright holder in `LICENSE`.
+- [x] Repository owner approved publishing the existing Git author name and
+  email; no history rewrite is required.
+- [x] Name `David Front` as the MIT copyright holder in `LICENSE`.
 - [x] Complete the clean-clone procedure below from the pushed release branch.
 - [x] Confirm GitHub CI passes on the candidate, including Python 3.10 through
   3.14 and package installation outside the checkout.

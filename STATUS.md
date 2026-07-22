@@ -17,6 +17,8 @@ leave material plans only in chat history.
   refusal run on every push and pull request.
 - Complete example: `examples/complete_kitchen/` contains synthetic YAML,
   validation JSON, SVG, and usage notes.
+- Integration guide: `docs/INTEGRATION.md` covers CLI, Python, adapters, service
+  wrappers, and coding-agent tools.
 - Downstream proof: the private `kitchen-layout` project pins this package and
   validates three real layouts through a supported conversion adapter.
 - Repo-scoped Codex skill: `.agents/skills/geometry-validated-layout/`.

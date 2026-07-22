@@ -48,6 +48,7 @@ jobs:
           python -m build
           python -m twine check dist/*
           tar -tf dist/*.tar.gz | grep -q 'examples/complete_kitchen/project.yaml'
+          tar -tf dist/*.tar.gz | grep -q 'docs/INTEGRATION.md'
       - name: Verify wheel outside the checkout
         run: |
           python -m venv /tmp/geometry-layout-wheel
