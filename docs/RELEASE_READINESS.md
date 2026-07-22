@@ -33,13 +33,17 @@ privacy review.
   3.14 and package installation outside the checkout.
 - [x] Repository owner reviewed the public-facing material and authorized the
   release branch merge.
-- [x] Merge authorization recorded for `release/public-preview` into `main`.
+- [x] Merge `release/public-preview` into `main` through reviewed PR #1.
+- [x] Re-run the privacy, clean-clone, package, and documentation-link audit
+  against the merged `main` branch.
 - [ ] Change repository visibility only after all preceding items pass.
 
 ## Immediately after visibility changes
 
 - [ ] Enable GitHub private vulnerability reporting and verify the reporting
   language in `SECURITY.md`.
+- [ ] Protect `main` against force pushes and require the CI checks supported by
+  the repository plan.
 - [ ] Create a `v0.1.0` GitHub prerelease with the developer-preview boundary
   and known limitations from `STATUS.md`.
 
@@ -48,7 +52,7 @@ privacy review.
 Run without a sibling checkout or pre-existing virtual environment:
 
 ```bash
-git clone --branch release/public-preview \
+git clone --branch main \
   https://github.com/davidf9999/geometry-validated-layout.git
 cd geometry-validated-layout
 python3 -m venv .venv
