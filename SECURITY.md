@@ -3,10 +3,8 @@
 ## Reporting
 
 Do not open a public issue for a suspected vulnerability or accidental private
-data disclosure. Use GitHub private vulnerability reporting when it is enabled
-for this repository. Until then, contact the repository owner privately through
-their GitHub profile and include only the minimum information needed to arrange
-a secure report.
+data disclosure. Use GitHub private vulnerability reporting for this repository
+and include only the minimum information needed for a secure report.
 
 Ordinary validation bugs that do not expose private data or create a security
 risk may be reported through GitHub Issues.
