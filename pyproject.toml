@@ -4,13 +4,25 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "geometry-validated-layout"
-version = "0.1.0"
+version = "0.1.1"
 description = "Deterministic geometry validation and rendering for coordinate-based spatial layouts"
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
 license-files = ["LICENSE"]
+authors = [{ name = "David Front" }]
 keywords = ["computational-geometry", "layout", "spatial-validation", "svg"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+]
 dependencies = [
   "PyYAML>=6.0",
   "pydantic>=2.7",
@@ -25,6 +37,7 @@ geometry-validated-layout = "geometry_validated_layout.cli:main"
 
 [project.urls]
 Homepage = "https://github.com/davidf9999/geometry-validated-layout"
+Documentation = "https://github.com/davidf9999/geometry-validated-layout/blob/main/docs/INTEGRATION.md"
 Issues = "https://github.com/davidf9999/geometry-validated-layout/issues"
 
 [tool.pytest.ini_options]

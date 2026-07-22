@@ -13,11 +13,13 @@ leave material plans only in chat history.
   package, and documentation audit passed before publication. GitHub private
   vulnerability reporting and protected-branch CI are enabled. The `v0.1.0`
   developer prerelease was published on 2026-07-22.
-- Package and CLI: `geometry-validated-layout` version `0.1.0`.
+- Package and CLI source version: `geometry-validated-layout` `0.1.1`.
 - Python import: `geometry_validated_layout`.
 - Test baseline: 12 tests, with CI coverage for Python 3.10 through 3.14.
 - CI: tests, passing examples, deterministic rendering, and failing-render
   refusal run on every push and pull request.
+- Distribution: GitHub Releases trigger tokenless PyPI Trusted Publishing
+  through the protected `pypi` environment.
 - Complete example: `examples/complete_kitchen/` contains synthetic YAML,
   validation JSON, SVG, and usage notes.
 - Integration guide: `docs/INTEGRATION.md` covers CLI, Python, adapters, service
@@ -59,8 +61,6 @@ leave material plans only in chat history.
 
 ## Deferred publication work
 
-- Optional later PyPI publication; the package name was unclaimed when checked
-  on 2026-07-22.
 - Contributor-facing issue templates and broader compatibility testing.
 - Plugin packaging for distributing the generic and kitchen workflow skills.
 
