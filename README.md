@@ -14,7 +14,7 @@ auditable layout proposals and agent-generated designs.
 > may change incompatibly while downstream use cases establish the right public
 > abstractions.
 
-![Validated synthetic irregular kitchen](docs/demo/irregular_kitchen.svg)
+![A validated kitchen plan beside a refused invalid render](docs/social-preview.png)
 
 ## Why This Exists
 
@@ -30,6 +30,22 @@ blockage. The downstream adapter exposed the defect, and the core now makes
 operation-blocker checks height-aware. This feedback loop is why the package is
 kept separate from domain policy while still being exercised by a real project.
 
+## Failure Is a First-Class Output
+
+The validator does not produce a design drawing after a hard failure:
+
+```console
+$ geometry-validated-layout render examples/failing_cooktop/project.yaml \
+    --output /tmp/failing.svg
+Errors:
+- cooktop_01: footprint is not contained by parent counter_01
+Rendering refused because validation failed.
+```
+
+This refusal is part of the public contract: rendering and validation use the
+same structured coordinates, so a plausible image cannot hide rejected
+geometry.
+
 ## Quick Start
 
 ```bash
@@ -44,14 +60,15 @@ geometry-validated-layout render examples/irregular_kitchen/project.yaml --outpu
 pytest
 ```
 
-The failing example demonstrates the main value:
+Try the deliberate failure:
 
 ```bash
-geometry-validated-layout validate examples/failing_cooktop/project.yaml
+geometry-validated-layout render examples/failing_cooktop/project.yaml \
+  --output /tmp/failing.svg
 ```
 
-Expected result: validation fails because the cooktop is not contained by its
-parent countertop and supporting base.
+Expected result: validation identifies the containment error and rendering is
+refused.
 
 Generate the demo SVG:
 
